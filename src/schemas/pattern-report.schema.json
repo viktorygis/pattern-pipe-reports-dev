@@ -1,0 +1,866 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pattern Pipeline Report Schema",
+  "type": "object",
+  "required": [
+    "client_passport",
+    "speech_analysis",
+    "patterns",
+    "meta_characteristics",
+    "development_features"
+  ],
+  "properties": {
+    "client_passport": {
+      "type": "object",
+      "required": [
+        "fio"
+      ],
+      "properties": {
+        "fio": {
+          "type": "string"
+        },
+        "age": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gender": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "family_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "education": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "occupation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hobbies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "speech_analysis": {
+      "type": "object",
+      "required": [
+        "interpreted_metrics_percent",
+        "interpretation"
+      ],
+      "properties": {
+        "interpreted_metrics_percent": {
+          "type": "object",
+          "required": [
+            "speech_tempo_percent",
+            "intonation_richness_percent",
+            "melodicity_percent",
+            "speech_density_percent",
+            "confidence_percent",
+            "uniqueness_percent",
+            "expressiveness_percent",
+            "pause_fluency_percent",
+            "overall_voice_quality_percent",
+            "vibrationality"
+          ],
+          "properties": {
+            "speech_tempo_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "intonation_richness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "melodicity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "speech_density_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "confidence_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "uniqueness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "expressiveness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "pause_fluency_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "overall_voice_quality_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "vibrationality": {
+              "type": "object",
+              "required": [
+                "jitter_percent",
+                "shimmer_percent",
+                "hnr_quality_percent"
+              ],
+              "properties": {
+                "jitter_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "shimmer_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hnr_quality_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "interpretation": {
+          "type": "object",
+          "required": [
+            "categorical_levels",
+            "textual_interpretation",
+            "algorithmic_basis"
+          ],
+          "properties": {
+            "categorical_levels": {
+              "type": "object",
+              "properties": {
+                "tempo": {
+                  "type": "string",
+                  "enum": [
+                    "Медленный",
+                    "Средний",
+                    "Быстрый"
+                  ]
+                },
+                "flight": {
+                  "type": "string",
+                  "enum": [
+                    "Низкая",
+                    "Средняя",
+                    "Высокая"
+                  ]
+                },
+                "intonation": {
+                  "type": "string",
+                  "enum": [
+                    "Монотонная",
+                    "Умеренно выразительная",
+                    "Очень выразительная"
+                  ]
+                },
+                "melodicity": {
+                  "type": "string",
+                  "enum": [
+                    "Монотонная",
+                    "Слабая",
+                    "Средняя",
+                    "Музыкальная"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "Низкая",
+                    "Средняя",
+                    "Высокая"
+                  ]
+                },
+                "shannon_variability": {
+                  "type": "string",
+                  "enum": [
+                    "Низкая",
+                    "Средняя",
+                    "Высокая"
+                  ]
+                },
+                "vibrationality": {
+                  "type": "string",
+                  "enum": [
+                    "Мягкая и стабильная",
+                    "Умеренная",
+                    "Высокая"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "textual_interpretation": {
+              "type": "object",
+              "properties": {
+                "tempo": {
+                  "type": "string"
+                },
+                "flight": {
+                  "type": "string"
+                },
+                "intonation": {
+                  "type": "string"
+                },
+                "melodicity": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string"
+                },
+                "shannon_variability": {
+                  "type": "string"
+                },
+                "vibrationality": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "algorithmic_basis": {
+              "type": "object",
+              "properties": {
+                "tempo_rules": {
+                  "type": "string"
+                },
+                "intonation_rules": {
+                  "type": "string"
+                },
+                "melodicity_rules": {
+                  "type": "string"
+                },
+                "shannon_rules": {
+                  "type": "string"
+                },
+                "vibrationality_rules": {
+                  "type": "string"
+                },
+                "flight_rules": {
+                  "type": "string"
+                },
+                "confidence_rules": {
+                  "type": "string"
+                },
+                "uniqueness_rules": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "patterns": {
+      "type": "object",
+      "required": [
+        "time_organization",
+        "behavior",
+        "communication",
+        "thinking",
+        "reaction_type",
+        "pattern_dynamics"
+      ],
+      "properties": {
+        "time_organization": {
+          "type": "object",
+          "required": [
+            "time_deficit_percent",
+            "time_abundance_percent",
+            "mono_chronicity_percent",
+            "poly_chronicity_percent",
+            "future_orientation_percent",
+            "present_orientation_percent",
+            "past_orientation_percent",
+            "short_term_motivation_percent",
+            "long_term_motivation_percent"
+          ],
+          "properties": {
+            "time_deficit_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "time_abundance_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "mono_chronicity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "poly_chronicity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "future_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "present_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "past_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "short_term_motivation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "long_term_motivation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "behavior": {
+          "type": "object",
+          "required": [
+            "stability_percent",
+            "change_orientation_percent",
+            "being_orientation_percent",
+            "doing_orientation_percent",
+            "individualism_percent",
+            "collectivism_percent",
+            "competition_percent",
+            "cooperation_percent",
+            "control_percent",
+            "harmony_percent",
+            "acceptance_percent"
+          ],
+          "properties": {
+            "stability_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "change_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "being_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "doing_orientation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "individualism_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "collectivism_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "competition_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "cooperation_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "control_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "harmony_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "acceptance_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "communication": {
+          "type": "object",
+          "required": [
+            "high_context_percent",
+            "low_context_percent",
+            "directness_percent",
+            "indirectness_percent",
+            "emotionality_percent",
+            "neutrality_percent",
+            "formality_percent",
+            "informality_percent"
+          ],
+          "properties": {
+            "high_context_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "low_context_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "directness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "indirectness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "emotionality_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "neutrality_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "formality_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "informality_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "thinking": {
+          "type": "object",
+          "required": [
+            "deductive_percent",
+            "inductive_percent",
+            "analytical_percent",
+            "systemic_percent",
+            "usefulness_percent",
+            "pleasure_seeking_percent",
+            "reflexivity_percent",
+            "impulsivity_percent"
+          ],
+          "properties": {
+            "deductive_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "inductive_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "analytical_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "systemic_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "usefulness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "pleasure_seeking_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "reflexivity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "impulsivity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "reaction_type": {
+          "type": "object",
+          "required": [
+            "reactivity_percent",
+            "monoactivity_percent",
+            "multiactivity_percent"
+          ],
+          "properties": {
+            "reactivity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "monoactivity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "multiactivity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "pattern_dynamics": {
+          "type": "object",
+          "properties": {
+            "transition_smoothness_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "topic_switching_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "dominant_patterns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "outlier_patterns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "meta_characteristics": {
+      "type": "object",
+      "properties": {
+        "confidence_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "interest_in_life_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "western_orientation_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "responsibility_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "development_features": {
+      "type": "object",
+      "properties": {
+        "wellbeing_percent": {
+          "type": "object",
+          "properties": {
+            "clarity_of_mind": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "love_for_life": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "self_acceptance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "emotional_stability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "energy_level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "inner_wellbeing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "potential_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "change_readiness_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "future_orientation_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "focus_present": {
+          "type": "boolean"
+        },
+        "potential_assessment": {
+          "type": "object",
+          "required": [
+            "potential_score",
+            "potential_class"
+          ],
+          "properties": {
+            "cluster_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Личные трансформации",
+                "Отношения и ценности",
+                "Практические проекты",
+                null
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "ambition_level": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "низкая",
+                    "средняя",
+                    "высокая",
+                    null
+                  ]
+                },
+                "confidence_level": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "низкая",
+                    "средняя",
+                    "высокая",
+                    null
+                  ]
+                },
+                "planning_horizon_months": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "luckiness_ratio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "cluster_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "Личные трансформации",
+                    "Отношения и ценности",
+                    "Практические проекты",
+                    null
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "score_breakdown": {
+              "type": "object",
+              "properties": {
+                "ambition_points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "confidence_points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "planning_horizon_points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "luckiness_points": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 2
+                },
+                "cluster_points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "total_points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 9
+                }
+              },
+              "additionalProperties": false
+            },
+            "potential_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Нормализованный потенциал (0–100). Рекомендуемая формула: total_points/9*100."
+            },
+            "potential_class": {
+              "type": "string",
+              "enum": [
+                "Нет потенциала",
+                "Средний потенциал",
+                "Есть потенциал"
+              ]
+            },
+            "interpretation": {
+              "type": "string",
+              "description": "Текстовая интерпретация результата (для PDF/дебрифа)."
+            },
+            "algorithmic_basis": {
+              "type": "object",
+              "properties": {
+                "scoring_rules": {
+                  "type": "string"
+                },
+                "thresholds": {
+                  "type": "string"
+                },
+                "cluster_meaning": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
