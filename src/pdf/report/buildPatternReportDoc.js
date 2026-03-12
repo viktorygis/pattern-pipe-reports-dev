@@ -6,6 +6,7 @@ import { metaCharacteristicsSection } from "./sections/metaCharacteristics";
 import { developmentFeaturesSection } from "./sections/developmentFeatures";
 import { pdfmakeStyles } from "./pdfmakeStyles";
 import { pdfHeader } from "./pdfHeader";
+import { sectionBreak } from "./blocks";
 
 function formatDate(date) {
   if (!date) return "—";
@@ -41,8 +42,13 @@ export function buildPatternReportDoc(data) {
 
     //...clientPassportSection(data),
     ...speechAnalysisSection(data),
+    sectionBreak(),
     ...patternsSection(data),
+
+    sectionBreak(),
     ...metaCharacteristicsSection(data),
+
+    sectionBreak(),
     ...developmentFeaturesSection(data),
   ]
     .flat()

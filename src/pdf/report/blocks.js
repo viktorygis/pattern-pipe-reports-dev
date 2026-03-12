@@ -1,6 +1,10 @@
 import { formatValue } from "./formatters";
 import { LABELS } from "./labels";
 
+export function sectionBreak() {
+  return { text: "", pageBreak: "before" };
+}
+
 //Категория
 export function section(title) {
   return { text: title, style: "h2" };
@@ -11,7 +15,7 @@ export function subsection(title) {
   return { text: title, style: "h3" };
 }
 
-//Таблица ключ-значение для произвольного набора полей
+//Таблица ключ-значение
 export function kvTable(obj, keys) {
   const rows = [];
 
@@ -19,7 +23,6 @@ export function kvTable(obj, keys) {
     const val = formatValue(key, obj ? obj[key] : undefined);
     if (val === "") continue;
 
-    //Если для этого ключа есть человекочитаемая метка, используем её, иначе — показываем ключ как есть
     rows.push([
       { text: LABELS[key] || key, style: "tableCellKey" },
       { text: val, style: "tableCellValue" },
@@ -47,7 +50,7 @@ export function kvTable(obj, keys) {
   };
 }
 
-//Список метрик с описаниями (для разделов 2.1.1 и 2.1.2)
+//Список метрик с описаниями (для разделов 2.2 и 3.2)
 export function metricListWithDescription(valuesObj, keys, descriptionsObj = {}, descriptionMap = {}) {
   const items = [];
 
@@ -82,152 +85,65 @@ export function metricListWithDescription(valuesObj, keys, descriptionsObj = {},
   return items;
 }
 
-//Карточка с горизонтальной шкалой для отображения процентных метрик (для разделов 2.2.1 и 2.2.2)
+//Шкала для метрики с описанием и категорией
 export function metricScale({
-  title,
+  titleLabel,
+  titleValue = "",
   value,
   description = "",
-  activeCategory = "",
-  leftLabel = "Медленный",
-  centerLabel = "Средний",
-  rightLabel = "Быстрый",
-  fillColor = "#7a1cac",
-  activeSegmentColor = "#efe7f8",
+  fillColor = "#1a91ff",
+  trackColor = "#ececf3",
 }) {
   const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
 
   const barWidth = 500;
-  const barHeight = 12;
-  const segmentWidth = barWidth / 3;
-  const markerX = (barWidth * safeValue) / 100;
+  const barHeight = 10;
 
-  const isLeftActive = activeCategory === leftLabel;
-  const isCenterActive = activeCategory === centerLabel;
-  const isRightActive = activeCategory === rightLabel;
+  const fillWidth = (barWidth * safeValue) / 100;
 
-  // Процент (оставляем как работало), но делаем отступ "вниз" (между процентом и линейкой)
-  const percentText = `${safeValue.toFixed(2)}%`;
-  const approxTextWidth = percentText.length * 6; // грубая оценка
+  const percentText = `${Math.round(safeValue)}%`;
+
+  const approxTextWidth = percentText.length * 6;
   const percentX = Math.max(
-    0,
-    Math.min(barWidth - approxTextWidth, markerX - approxTextWidth / 2)
+    6,
+    Math.min(barWidth - approxTextWidth - 6, fillWidth - approxTextWidth - 6)
   );
 
   return {
     stack: [
-      { text: title, style: "metricTitle" },
+      {
+        text: [
+          { text: titleLabel, style: "metricTitle" },
+          titleValue ? { text: ` — ${titleValue}`, style: "metricScaleLabel" } : null,
+        ].filter(Boolean),
+      },
 
       {
-        stack: [
+        columns: [
           {
-            columns: [
+            width: barWidth,
+            stack: [
               {
-                width: barWidth,
-                stack: [
-                  // % над линейкой (как у вас), но с большим зазором до линейки
-                  {
-                    text: percentText,
-                    style: "metricScalePercent",
-                    margin: [percentX, 0, 0, 6], // было 2, стало 6
-                  },
-
-                  // линейка
-                  {
-                    canvas: [
-                      {
-                        type: "rect",
-                        x: 0,
-                        y: 0,
-                        w: segmentWidth,
-                        h: barHeight,
-                        r: 6,
-                        color: isLeftActive ? activeSegmentColor : "#f3f4f6",
-                      },
-                      {
-                        type: "rect",
-                        x: segmentWidth,
-                        y: 0,
-                        w: segmentWidth,
-                        h: barHeight,
-                        r: 0,
-                        color: isCenterActive ? activeSegmentColor : "#ececf3",
-                      },
-                      {
-                        type: "rect",
-                        x: segmentWidth * 2,
-                        y: 0,
-                        w: segmentWidth,
-                        h: barHeight,
-                        r: 6,
-                        color: isRightActive ? activeSegmentColor : "#f3f4f6",
-                      },
-                      {
-                        type: "line",
-                        x1: segmentWidth,
-                        y1: 0,
-                        x2: segmentWidth,
-                        y2: barHeight,
-                        lineWidth: 1,
-                        lineColor: "#d2d2dc",
-                      },
-                      {
-                        type: "line",
-                        x1: segmentWidth * 2,
-                        y1: 0,
-                        x2: segmentWidth * 2,
-                        y2: barHeight,
-                        lineWidth: 1,
-                        lineColor: "#d2d2dc",
-                      },
-                      {
-                        type: "line",
-                        x1: markerX,
-                        y1: -4,
-                        x2: markerX,
-                        y2: barHeight + 4,
-                        lineWidth: 3,
-                        lineColor: fillColor,
-                      },
-                    ],
-                  },
+                canvas: [
+                  { type: "rect", x: 0, y: 0, w: barWidth, h: barHeight, r: 7, color: trackColor },
+                  { type: "rect", x: 0, y: 0, w: fillWidth, h: barHeight, r: 7, color: fillColor, opacity: 0.25 },
                 ],
               },
-            ],
-            margin: [0, 6, 0, 4],
-          },
-
-          // подписи уровней — ВОЗВРАЩАЕМ КАК БЫЛО (под линейкой)
-          {
-            columns: [
               {
-                width: "*",
-                text: leftLabel,
-                style: isLeftActive ? "metricScaleLabelActive" : "metricScaleLabel",
-                alignment: "left",
-              },
-              {
-                width: "*",
-                text: centerLabel,
-                style: isCenterActive ? "metricScaleLabelActive" : "metricScaleLabel",
-                alignment: "center",
-              },
-              {
-                width: "*",
-                text: rightLabel,
-                style: isRightActive ? "metricScaleLabelActive" : "metricScaleLabel",
-                alignment: "right",
+                text: percentText,
+                fontSize: 9,
+                bold: true,
+                color: "#fff",
+                margin: [percentX, -barHeight, 0, 0],
               },
             ],
           },
         ],
+        margin: [0, 6, 0, 0],
       },
 
       description
-        ? {
-            text: description,
-            style: "metricDescription",
-            margin: [0, 6, 0, 0],
-          }
+        ? { text: description, style: "metricDescription", margin: [0, 6, 0, 0] }
         : null,
     ].filter(Boolean),
     style: "metricCard",

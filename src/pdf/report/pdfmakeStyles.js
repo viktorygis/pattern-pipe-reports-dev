@@ -26,28 +26,25 @@ export const pdfmakeStyles = {
     margin: [0, 10, 0, 6],
   },
 
+  //Заголовок метрики
   metricTitle: {
     fontSize: 12,
     bold: true,
     color: "#333",
-    lineHeight: 1.3,
   },
-  metricScaleLabelOnBar: {
-    // fontSize задаём прямо в коде, но можно и тут
-    // fontSize: 8,
-    bold: false,
-    color: "#f40000",
+
+  // Описание метрики (текст под названием и линейкой)
+  metricDescription: {
+    fontSize: 10,
+    color: "#555",
+
   },
+
+  // Значение метрики (число, например "67%")
   metricValue: {
     fontSize: 12,
     bold: true,
     color: "#7a1cac",
-    lineHeight: 1.3,
-  },
-
-  metricDescription: {
-    fontSize: 11,
-    color: "#555",
     lineHeight: 1.3,
   },
 

@@ -6,15 +6,18 @@ export const TEMPO_CATEGORIES = ["Медленный", "Средний", "Быс
 // Категории для интонации
 export const INTONATION_CATEGORIES = ["Монотонная", "Умеренно выразительная", "Очень выразительная"];
 
+// Категории для мелодичности речи
+export const MELODICITY_CATEGORIES = ["Монотонная", "Слабая", "Средняя", "Музыкальная"];
+
 // Категории для полётности речи
 export const FLIGHT_CATEGORIES = ["Низкая", "Средняя", "Высокая"];
 
 
-// Категории для мелодичности речи
-export const MELODICITY_CATEGORIES = ["Монотонная", "Слабая", "Средняя", "Музыкальная"];
-
 // Категории для уверенности речи
 export const CONFIDENCE_CATEGORIES = ["Низкая", "Средняя", "Высокая"];
+
+// Категории для выразительности
+export const EXPRESSIVENESS_CATEGORIES = ["Низкая", "Средняя", "Высокая"];
 
 export const SHANNON_VARIABILITY_CATEGORIES = ["Низкая", "Средняя", "Высокая"];
 
