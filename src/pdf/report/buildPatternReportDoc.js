@@ -48,7 +48,6 @@ export function buildPatternReportDoc(data) {
     sectionBreak(),
     ...metaCharacteristicsSection(data),
 
-    sectionBreak(),
     ...developmentFeaturesSection(data),
   ]
     .flat()

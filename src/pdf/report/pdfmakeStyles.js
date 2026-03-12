@@ -9,21 +9,21 @@ export const pdfmakeStyles = {
     fontSize: 20,
     bold: true,
     alignment: "center",
-    margin: [0, 0, 0, 8],
+    margin: [0, 0, 0, 15],
   },
 
   h2: {
     fontSize: 16,
     bold: true,
     alignment: "center",
-    margin: [0, 14, 0, 6],
+    margin: [0, 0, 0, 10],
   },
 
   h3: {
     fontSize: 14,
     bold: true,
     alignment: "center",
-    margin: [0, 10, 0, 6],
+    margin: [0, 0, 0, 10],
   },
 
   //Заголовок метрики
@@ -37,7 +37,6 @@ export const pdfmakeStyles = {
   metricDescription: {
     fontSize: 10,
     color: "#555",
-
   },
 
   // Значение метрики (число, например "67%")
@@ -45,21 +44,17 @@ export const pdfmakeStyles = {
     fontSize: 12,
     bold: true,
     color: "#7a1cac",
-    lineHeight: 1.3,
   },
 
+  //
   metricCard: {
     margin: [0, 0, 0, 12],
   },
 
-  metricCategoryBadge: {
-    fontSize: 10,
-    bold: true,
-    color: "#7a1cac",
-  },
 
+  //Значение для раздела Речевой анализ
   metricScaleLabel: {
-    fontSize: 9,
+    fontSize: 12,
     color: "#707070",
   },
 
@@ -97,5 +92,10 @@ export const pdfmakeStyles = {
     fontSize: 10,
     bold: true,
     color: "#111827",
+  },
+  //Заголовок паттерна
+  percentageText: {
+    fontSize: 10,
+    margin: [0, 0, 0, 5],
   },
 };

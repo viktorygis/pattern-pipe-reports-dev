@@ -91,61 +91,80 @@ export function metricScale({
   titleValue = "",
   value,
   description = "",
-  fillColor = "#1a91ff",
+  fillColor = "#7a1cac",
   trackColor = "#ececf3",
+  barWidth = 450
 }) {
+  // Безопасное ограничение значения от 0 до 100
   const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
+  const barHeight = 5;
 
-  const barWidth = 500;
-  const barHeight = 10;
-
+  // Процент в виде текста и заполнение шкалы
   const fillWidth = (barWidth * safeValue) / 100;
-
+  // Процент для отображения рядом со шкалой
   const percentText = `${Math.round(safeValue)}%`;
-
-  const approxTextWidth = percentText.length * 6;
-  const percentX = Math.max(
-    6,
-    Math.min(barWidth - approxTextWidth - 6, fillWidth - approxTextWidth - 6)
-  );
 
   return {
     stack: [
       {
         text: [
           { text: titleLabel, style: "metricTitle" },
-          titleValue ? { text: ` — ${titleValue}`, style: "metricScaleLabel" } : null,
+          titleValue
+            ? { text: ` — ${titleValue}`, style: "metricScaleLabel" }
+            : null,
         ].filter(Boolean),
+        margin: [0, 0, 0, 2],
       },
-
       {
         columns: [
           {
-            width: barWidth,
+            width: "*",
             stack: [
               {
                 canvas: [
-                  { type: "rect", x: 0, y: 0, w: barWidth, h: barHeight, r: 7, color: trackColor },
-                  { type: "rect", x: 0, y: 0, w: fillWidth, h: barHeight, r: 7, color: fillColor, opacity: 0.25 },
+                  {
+                    type: "rect",
+                    x: 0,
+                    y: 0,
+                    w: barWidth,
+                    h: barHeight,
+                    r: 2,
+                    color: trackColor,
+                  },
+                  {
+                    type: "rect",
+                    x: 0,
+                    y: 0,
+                    w: fillWidth,
+                    h: barHeight,
+                    r: 2,
+                    color: fillColor,
+                    opacity: 0.25,
+                  },
                 ],
-              },
-              {
-                text: percentText,
-                fontSize: 9,
-                bold: true,
-                color: "#fff",
-                margin: [percentX, -barHeight, 0, 0],
               },
             ],
           },
+          {
+            width: 50,
+            text: percentText,
+            style: "metricValue",
+            alignment: "right",
+            margin: [8, -2, 0, 0],
+          },
         ],
-        margin: [0, 6, 0, 0],
+        columnGap: 0,
+        margin: [0, 0, 0, 2],
       },
-
       description
-        ? { text: description, style: "metricDescription", margin: [0, 6, 0, 0] }
+        ? {
+            text: description,
+            style: "metricDescription",
+            margin: [0, 1, 0, 10],
+          }
         : null,
     ].filter(Boolean),
     style: "metricCard",
+    margin: [0, 0, 0, 6], // межблочный отступ очень маленький
   };
 }
