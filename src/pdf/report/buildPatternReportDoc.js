@@ -1,5 +1,5 @@
 //buildPatternReportDoc.js — сборка PDF-отчёта по паттернам для клиента
-//import { clientPassportSection } from "./sections/clientPassport";
+
 import { speechAnalysisSection } from "./sections/speechAnalysis";
 import { patternsSection } from "./sections/patterns";
 import { metaCharacteristicsSection } from "./sections/metaCharacteristics";
@@ -20,7 +20,21 @@ function formatDate(date) {
     year: "numeric",
   }).format(parsed);
 }
-
+const sectionTitlesByPage = [
+  "Речевой анализ", // 1 — титульная
+  "Речевой анализ",
+  "Паттерны",
+  "Паттерны",
+  "Тип реагирования",
+  "Динамика паттернов",
+  "Мета характеристики личности",
+  "Особенности развития - Самооценка",
+  "Особенности развития - Потенциал",
+  "Особенности развития - Расклад по баллам",
+];
+function getSectionTitleForPage(pageNum) {
+  return sectionTitlesByPage[pageNum - 1] || "";
+}
 export function buildPatternReportDoc(data) {
   const fio = data?.client_passport?.fio || "Без ФИО";
   const age = data?.client_passport?.age;
@@ -38,7 +52,7 @@ export function buildPatternReportDoc(data) {
       generatedAt: formattedGeneratedAt,
     }),
 
-    { text: "Отчёт по паттернам", style: "h1" },
+    { text: "Анализ характеристик человека по речи", style: "h1" },
 
     //...clientPassportSection(data),
     ...speechAnalysisSection(data),
@@ -47,6 +61,8 @@ export function buildPatternReportDoc(data) {
 
     sectionBreak(),
     ...metaCharacteristicsSection(data),
+    //разрыв
+    sectionBreak(),
 
     ...developmentFeaturesSection(data),
   ]
@@ -58,5 +74,31 @@ export function buildPatternReportDoc(data) {
     styles: pdfmakeStyles,
     defaultStyle: { fontSize: 9, font: "Roboto" },
     pageMargins: [40, 40, 40, 40],
+    footer: function (currentPage, pageCount) {
+      return {
+        columns: [
+          {
+            text: "Анализ характеристик человека по речи",
+            alignment: "left",
+            fontSize: 8,
+            color: "#888",
+            margin: [16, 0, 0, 6],
+          },
+          {
+            text: getSectionTitleForPage(currentPage),
+            alignment: "center",
+            fontSize: 9,
+            color: "#555",
+          },
+          {
+            text: `${currentPage} / ${pageCount}`,
+            alignment: "right",
+            fontSize: 9,
+            color: "#888",
+            margin: [0, 0, 16, 6],
+          },
+        ],
+      };
+    },
   };
 }

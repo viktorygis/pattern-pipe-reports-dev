@@ -145,13 +145,12 @@ export const FIELD_ORDER = {
   ],
 
   // 4. meta_characteristics
-  metaCharacteristics: [
+metaCharacteristics: [
     "confidence_percent",
     "interest_in_life_percent",
-    "western_orientation_percent",
-    "eastern_orientation_percent",
     "responsibility_percent",
-    "eastern_orientation",
+    "western_orientation_percent",
+    "eastern_orientation_percent"
   ],
 
   // 5. development_features

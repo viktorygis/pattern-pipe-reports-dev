@@ -1,106 +1,125 @@
-import { section, subsection, metricScale } from "../blocks";
+import { section, subsection } from "../blocks";
+import { metricCard } from "../blocks/metricCard";
 import { FIELD_ORDER } from "../fieldOrder";
 import { LABELS } from "../labels";
-
-const COLOR = "#7a1cac";
+import { METRIC_INFO } from "../metricInfo";
 
 export function developmentFeaturesSection(data) {
   const dev = data?.development_features || {};
-  const wellbeing = dev?.wellbeing_percent || {};
+  const potential = dev?.potential_assessment || {};
+  const paInputs = potential?.inputs || {};
+  const paScore = potential?.score_breakdown || {};
+  const additional = dev?.additional_development_fields || {};
+  const potPercent = typeof dev.potential_percent === "number" ? dev.potential_percent : null;
+  const potScore = typeof potential.potential_score === "number" ? potential.potential_score : null;
+  const potClass = potential.potential_class ?? "";
+  const potInterpretation = potential.interpretation ?? "";
+  const potExtraDescription = additional?.potential_percent;
 
-  const potentialAssessment = dev?.potential_assessment || {};
-  const paInputs = potentialAssessment?.inputs || {};
-  const paScore = potentialAssessment?.score_breakdown || {};
-  const additionalFields = dev?.additional_development_fields || {};
+  // Самооценка (массива 1-10)
+  const wellbeingBlocks = FIELD_ORDER.developmentWellbeing.map(key =>
+    dev.wellbeing_percent?.[key] != null
+      ? metricCard({
+          key,
+          percentValue: dev.wellbeing_percent[key] * 10,
+          showScale: true,
+          description: METRIC_INFO[key],
+        })
+      : null
+  ).filter(Boolean);
 
-  // Универсальный рендер для остальных секций (проценты)
-  function renderScalesBlock(dataObj, keys, color = COLOR) {
-    return keys
-      .map((key) => {
-        const val = dataObj?.[key];
-        if (typeof val === "number" && isFinite(val)) {
-          return metricScale({
-            titleLabel: LABELS[key] || key,
-            value: val,
-            fillColor: color,
-          });
-        }
-        if (typeof val === "string" || Array.isArray(val) || typeof val === "boolean") {
-          return {
-            columns: [
-              { text: LABELS[key] || key, style: "metricTitle", width: "*" },
-              { text: Array.isArray(val) ? val.join(", ") : String(val), style: "metricScaleLabel", alignment: "right", width: 140 },
-            ],
-            margin: [0, 0, 0, 5]
-          };
-        }
-        return null;
-      })
-      .filter(Boolean);
-  }
-function renderWellbeingScales(dataObj, keys, color = "#7a1cac") {
-  return keys
-    .map((key) => {
-      const val = dataObj?.[key];
-      if (typeof val === "number" && isFinite(val)) {
-        // Перевод 1–10 в 10–100%
-        const percent = Math.round(Math.max(1, Math.min(10, val)) * 10);
-        return {
-          stack: [
-            {
-              text: LABELS[key] || key, style: "metricTitle", margin: [0, 0, 0, 2]
-            },
-            {
-              columns: [
-                {
-                  width: "*",
-                  stack: [
-                    {
-                      canvas: [
-                        { type: "rect", x: 0, y: 0, w: 450, h: 5, r: 2, color: "#ececf3" },
-                        { type: "rect", x: 0, y: 0, w: (450 * percent) / 100, h: 5, r: 2, color, opacity: 0.25 }
-                      ],
-                    }
-                  ]
-                },
-                {
-                  width: 32,
-                  text: String(val), // <--- Выводим 1–10 как есть!
-                  style: "metricValue",
-                  alignment: "right",
-                  margin: [8, -2, 0, 0],
-                }
-              ],
-              columnGap: 0,
-              margin: [0, 0, 0, 2]
-            }
-          ],
-          margin: [0, 0, 0, 6],
-        };
-      }
-      return null;
-    })
-    .filter(Boolean);
-}
+  // Входные параметры
+  const paramsBlocks = FIELD_ORDER.developmentPotentialAssessmentInputs.map(key =>
+    paInputs[key] != null
+      ? metricCard({
+          key,
+          percentValue: paInputs[key],
+          showScale: true,
+          description: METRIC_INFO[key],
+        })
+      : null
+  ).filter(Boolean);
+
+  // Расклад по баллам
+  const scoreBlocks = FIELD_ORDER.developmentPotentialAssessmentScoreBreakdown.map(key =>
+    paScore[key] != null
+      ? metricCard({
+          key,
+          percentValue: paScore[key],
+          showScale: true,
+          description: METRIC_INFO[key],
+        })
+      : null
+  ).filter(Boolean);
+
   return [
     section("Особенности развития"),
-
+    { text: METRIC_INFO.development_features_intro, style: "categoryDescription" },
     subsection("Самооценка"),
-    ...renderWellbeingScales(wellbeing, FIELD_ORDER.developmentWellbeing),
-
+    { text: METRIC_INFO.development_self_assessment_intro, style: "subCategoryDescription" },
+    ...wellbeingBlocks,
+    { text: "", pageBreak: "before" },
     subsection("Потенциал"),
-    ...renderScalesBlock(dev, FIELD_ORDER.developmentMain),
-
-    subsection("Оценка потенциала"),
-    ...renderScalesBlock(potentialAssessment, FIELD_ORDER.developmentPotentialAssessment),
-
-    subsection("Входные параметры"),
-    ...renderScalesBlock(paInputs, FIELD_ORDER.developmentPotentialAssessmentInputs),
-
+    potPercent !== null &&
+      metricCard({
+        key: "potential_percent",
+        percentValue: potPercent,
+        showScale: true,
+        description: METRIC_INFO.potential_percent,
+        interpretation: potExtraDescription,
+      }),
+    potScore !== null &&
+      metricCard({
+        key: "potential_score",
+        percentValue: potScore,
+        showScale: true,
+        description: METRIC_INFO.potential_score,
+      }),
+    potClass &&
+      metricCard({
+        key: "potential_class",
+        value:
+          potClass === "high"
+            ? "высокий"
+            : potClass === "medium"
+            ? "средний"
+            : potClass === "low"
+            ? "низкий"
+            : potClass,
+        valueStyle: "metricCategory",
+        description: METRIC_INFO.potential_class,
+        interpretation: potInterpretation,
+      }),
+    // Остальные карточки
+    metricCard({
+      key: "change_readiness_percent",
+      value: (additional?.change_readiness_percent === "+" ? "да"
+        : additional?.change_readiness_percent === "-" ? "нет" : undefined),
+      valueStyle: "metricCategory",
+      percentValue: dev.change_readiness_percent,
+      showScale: true,
+      description: METRIC_INFO.change_readiness_percent,
+    }),
+    metricCard({
+      key: "strengths",
+      description: METRIC_INFO.strengths,
+      list: dev.strengths,
+      listStyle: "patternListItem",
+    }),
+    metricCard({
+      key: "focus_present",
+      value: dev.focus_present ? "да" : "нет",
+      valueStyle: "metricCategory",
+      description: METRIC_INFO.focus_present,
+    }),
+    metricCard({
+      key: "future_orientation",
+      value: additional?.future_orientation,
+      valueStyle: "metricCategory",
+      description: METRIC_INFO.future_orientation,
+    }),
+    ...paramsBlocks,
     subsection("Расклад по баллам"),
-    ...renderScalesBlock(paScore, FIELD_ORDER.developmentPotentialAssessmentScoreBreakdown),
-
-    subsection("Дополнительные поля развития"),
-    ...renderScalesBlock(additionalFields, FIELD_ORDER.additionalDevelopmentFields),
-  ];
+    ...scoreBlocks,
+  ].filter(Boolean);
 }

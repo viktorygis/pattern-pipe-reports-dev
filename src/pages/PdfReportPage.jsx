@@ -47,7 +47,7 @@ const sample = {
     interpretation: {
       categorical_levels: {
         tempo: "Средний",
-        flight: "Средний",
+        flight: "Средняя",
         intonation: "Умеренно выразительная",
         melodicity: "Музыкальная",
         confidence: "Средняя",

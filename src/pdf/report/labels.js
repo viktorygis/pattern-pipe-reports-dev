@@ -21,7 +21,7 @@ export const LABELS = {
   confidence_percent_voice: "Уверенность речи",
   uniqueness_percent: "Уникальность звучания",
   expressiveness_percent: "Выразительность",
-  pause_fluency_percent: "Плавность / связанность",
+  pause_fluency_percent: "Плавность",
   overall_voice_quality_percent: "Качество голоса",
 
   // 2.1.1 vibrationality
@@ -35,7 +35,7 @@ export const LABELS = {
   intonation: "Интонация",
   melodicity: "Мелодичность",
   confidence: "Уверенность",
-  shannon_variability: "Вариативность (Шэннон)",
+  shannon_variability: "Вариативность по Шэннону",
   vibrationality: "Вибрационность",
 
   // 2.2.3 algorithmic_basis
@@ -108,28 +108,27 @@ export const LABELS = {
   // 4. meta_characteristics
   confidence_percent: "Уверенность",
   interest_in_life_percent: "Интерес к жизни",
+  responsibility_percent: "Ответственность",
   western_orientation_percent: "Западная ориентация",
   eastern_orientation_percent: "Восточная ориентация",
-  responsibility_percent: "Ответственность",
-  eastern_orientation: "Восточная ориентация (доп.)",
 
   // 5.1 wellbeing_percent
   clarity_of_mind: "Ясность ума",
   love_for_life: "Любовь к жизни",
   self_acceptance: "Самопринятие",
-  emotional_stability: "Эмоциональная стабильность",
-  energy_level: "Уровень энергии",
+  emotional_stability: "Эмоциональность",
+  energy_level: "Энергия",
   inner_wellbeing: "Внутреннее благополучие",
   passionate_commitment: "Страстная вовлечённость",
 
   // 5.2 верхний уровень development_features
-  potential_percent: "Потенциал",
+  potential_percent: "Потенциал развития в процентах",
   change_readiness_percent: "Готовность к изменениям",
   strengths: "Сильные стороны",
   focus_present: "Фокус на настоящем",
 
   // 5.3 potential_assessment
-  potential_score: "Итоговый балл потенциала",
+  potential_score: "Потенциал развития личности в баллах",
   potential_class: "Класс потенциала",
   interpretation: "Интерпретация",
 

@@ -1,3 +1,5 @@
+
+// pdfmakeClient.js — инициализация pdfMake для клиента
 import pdfMake from "pdfmake/build/pdfmake";
 import * as vfsModule from "pdfmake/build/vfs_fonts";
 
